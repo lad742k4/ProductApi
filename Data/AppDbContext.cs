@@ -1,0 +1,19 @@
+using Microsoft.EntityFrameworkCore;
+using ProductApi.Models;
+
+namespace ProductApi.Data
+{
+    public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions<AppDbContext> options)
+            : base(options) { }
+
+        public DbSet<Product> Products => Set<Product>();
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            // Nếu cần cấu hình thêm: modelBuilder.Entity<Product>().Property(p => p.Price).HasColumnType("decimal(18,2)");
+        }
+    }
+}
